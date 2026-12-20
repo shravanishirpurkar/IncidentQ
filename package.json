@@ -1,0 +1,16 @@
+{
+  "name": "incidentiq",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0"
+  }
+}
